@@ -1,0 +1,413 @@
+---
+title: "De la population à l'échantillon"
+---
+
+Jusqu'ici, nous avons travaillé avec des **distributions théoriques**. Les
+courbes observées dans l'application décrivaient exactement la forme définie
+par une famille de Johnson et par ses paramètres.
+
+Dans une analyse réelle, cependant, on n'observe jamais directement une
+population complète. On dispose plutôt d'un **échantillon** de valeurs tirées
+de cette population.
+
+Ce passage de la distribution théorique aux observations constitue une étape
+essentielle. Il permet de comprendre pourquoi les statistiques calculées sur
+un échantillon ne reproduisent jamais parfaitement les caractéristiques de la
+population dont il provient.
+
+## Distribution théorique et données observées
+
+Supposons qu'une variable $X$ suive une distribution de Johnson donnée.
+
+Cette distribution possède des caractéristiques théoriques précises :
+
+- une moyenne;
+- un écart-type;
+- une asymétrie;
+- un excès de kurtose.
+
+Ces valeurs décrivent la population.
+
+Lorsque l'on tire un échantillon de taille $n$, on obtient plutôt une série de
+valeurs observées :
+
+$$
+X_1, X_2, \ldots, X_n.
+$$
+
+À partir de ces observations, on calcule des statistiques d'échantillon :
+
+$$
+\bar{X}, \qquad s, \qquad g_1, \qquad g_2,
+$$
+
+où $\bar{X}$ représente la moyenne observée, $s$ l'écart-type observé, $g_1$
+une mesure d'asymétrie et $g_2$ l'excès de kurtose observé.
+
+Ces statistiques ne sont généralement pas identiques aux valeurs théoriques.
+
+Cette différence n'est pas une erreur de calcul. Elle reflète la
+**variabilité d'échantillonnage**.
+
+::: {.callout-note}
+## Population et échantillon
+
+La distribution théorique décrit ce qui serait observé si l'on pouvait
+considérer l'ensemble de la population.
+
+L'échantillon représente seulement un sous-ensemble de cette population.
+
+Les statistiques observées fluctuent donc d'un échantillon à l'autre.
+:::
+
+## Générer un échantillon
+
+Dans l'onglet **Explorer**, la partie supérieure décrit la distribution
+théorique définie par les paramètres courants.
+
+La partie inférieure, intitulée **Échantillon observé**, permet de générer un
+échantillon à partir de cette distribution.
+
+La taille de l'échantillon est choisie dans le panneau de gauche à l'aide du
+contrôle **Données à générer**.
+
+Lorsque l'on clique sur **Générer**, l'application tire $n$ observations au
+hasard selon la distribution de Johnson sélectionnée.
+
+Ces observations sont ensuite utilisées pour construire :
+
+- un histogramme;
+- une courbe de densité empirique;
+- une courbe normale de comparaison;
+- un Q-Q plot;
+- un tableau comparant les caractéristiques théoriques et observées.
+
+Une nouvelle pression sur **Générer** produit un nouvel échantillon.
+
+Même si les paramètres n'ont pas changé, les résultats observés peuvent donc
+être différents.
+
+::: {.callout-tip}
+## Une première expérience
+
+Choisissez une distribution, fixez $n=100$, puis cliquez plusieurs fois sur
+**Générer** sans modifier les paramètres.
+
+Observez les changements dans :
+
+- l'histogramme;
+- le Q-Q plot;
+- la moyenne;
+- l'écart-type;
+- l'asymétrie;
+- l'excès de kurtose.
+
+La distribution théorique demeure identique. Seul l'échantillon change.
+:::
+
+## La variabilité d'échantillonnage
+
+La variabilité d'échantillonnage désigne les différences observées entre
+plusieurs échantillons tirés de la même population.
+
+Deux échantillons de même taille, générés à partir de la même distribution,
+ne contiennent généralement pas exactement les mêmes valeurs.
+
+Leurs statistiques seront donc elles aussi différentes :
+
+$$
+\bar{X}_1 \neq \bar{X}_2,
+$$
+
+$$
+s_1 \neq s_2.
+$$
+
+La même logique s'applique à l'asymétrie et à la kurtose.
+
+Cette variabilité est une propriété fondamentale de l'échantillonnage. Elle
+explique pourquoi une distribution empirique peut sembler plus irrégulière que
+la distribution théorique dont elle provient.
+
+### Une distribution théorique est lisse
+
+La densité théorique est définie mathématiquement. Elle ne dépend pas du hasard.
+
+À paramètres constants, elle reste donc parfaitement stable.
+
+### Un histogramme dépend des observations
+
+L'histogramme, au contraire, dépend entièrement des valeurs qui ont été
+échantillonnées.
+
+Avec un petit nombre d'observations, il peut présenter des bosses, des creux ou
+des irrégularités qui ne correspondent pas à des caractéristiques véritables de
+la population.
+
+::: {.callout-important}
+## Ne pas confondre forme observée et forme réelle
+
+Une irrégularité dans un histogramme n'implique pas nécessairement que la
+distribution théorique possède cette même irrégularité.
+
+Avant d'interpréter une forme empirique, il faut toujours tenir compte de la
+taille de l'échantillon et de la variabilité d'échantillonnage.
+:::
+
+## Lire l'histogramme de l'échantillon
+
+L'application superpose trois éléments :
+
+1. l'histogramme des observations;
+2. une densité empirique estimée à partir des données;
+3. une densité normale ayant la même moyenne et le même écart-type que
+   l'échantillon.
+
+Cette superposition permet d'examiner plusieurs aspects à la fois.
+
+L'histogramme montre directement la répartition des observations.
+
+La densité empirique fournit une représentation plus lisse de cette répartition.
+
+La densité normale sert de référence pour juger visuellement des écarts à la
+normalité.
+
+Si les données sont fortement asymétriques, la densité empirique s'écartera de
+la densité normale, notamment dans les queues ou dans la position du sommet.
+
+## Lire le Q-Q plot de l'échantillon
+
+Le Q-Q plot de l'échantillon compare les quantiles observés aux quantiles
+attendus sous une distribution normale.
+
+Si les données sont approximativement normales, les points se trouvent près de
+la droite de référence.
+
+Des écarts systématiques indiquent que la distribution observée diffère de la
+normale.
+
+La lecture doit être globale :
+
+- une courbure générale suggère une différence de forme;
+- un écart marqué dans une extrémité peut révéler une queue plus longue ou plus
+  courte;
+- quelques points isolés ne suffisent pas, à eux seuls, à conclure à une
+  différence importante.
+
+::: {.callout-note}
+## Deux Q-Q plots différents dans l'application
+
+Le Q-Q plot de la partie supérieure de l'onglet **Explorer** compare deux
+**distributions théoriques** : Johnson et normale.
+
+Le Q-Q plot de la partie inférieure compare les **observations de l'échantillon**
+à ce qui serait attendu sous une distribution normale.
+
+Le premier décrit la population théorique. Le second contient de la variabilité
+d'échantillonnage.
+:::
+
+## Comparer théorie et observations
+
+Le tableau **Comparer théorie et observations** met côte à côte quatre
+caractéristiques :
+
+- moyenne;
+- écart-type;
+- asymétrie;
+- excès de kurtose.
+
+La colonne **Théoriques** contient les valeurs déterminées par la distribution
+de Johnson ayant servi à générer l'échantillon.
+
+La colonne **Observées** contient les statistiques calculées à partir des
+observations effectivement générées.
+
+Cette distinction est essentielle.
+
+Une différence entre les deux colonnes n'indique pas nécessairement un mauvais
+modèle. Elle montre simplement que l'échantillon est une réalisation aléatoire
+de la population.
+
+### Moyenne
+
+La moyenne observée est :
+
+$$
+\bar{X}=\frac{1}{n}\sum_{i=1}^{n}X_i.
+$$
+
+Elle fluctue autour de la moyenne théorique de la population.
+
+### Écart-type
+
+L'écart-type observé est calculé à partir des distances entre les observations
+et leur moyenne :
+
+$$
+s =
+\sqrt{
+\frac{
+\sum_{i=1}^{n}(X_i-\bar{X})^2
+}{
+n-1
+}
+}.
+$$
+
+Lui aussi varie d'un échantillon à l'autre.
+
+### Asymétrie et excès de kurtose
+
+Les mesures de forme sont généralement plus instables que la moyenne et
+l'écart-type, surtout dans les petits échantillons.
+
+Il n'est donc pas surprenant qu'une asymétrie théorique modérée soit estimée de
+façon assez différente avec un petit $n$.
+
+La même remarque vaut pour l'excès de kurtose, qui peut présenter une grande
+variabilité lorsque les observations sont peu nombreuses ou que les queues de
+la distribution sont importantes.
+
+## Le rôle de la taille de l'échantillon
+
+La taille $n$ exerce une influence majeure sur la stabilité des statistiques
+observées.
+
+Avec un petit échantillon, les résultats peuvent varier fortement d'une
+génération à l'autre.
+
+Lorsque $n$ augmente, les caractéristiques observées tendent généralement à se
+rapprocher des caractéristiques théoriques.
+
+Cette convergence ne signifie pas qu'un grand échantillon reproduira exactement
+la population. Elle signifie plutôt que les fluctuations dues à
+l'échantillonnage deviennent généralement moins importantes.
+
+::: {.callout-tip}
+## Une expérience simple avec $n$
+
+Choisissez une distribution de Johnson et conservez les mêmes paramètres.
+
+Générez successivement des échantillons avec :
+
+$$
+n=20,\qquad n=100,\qquad n=1000.
+$$
+
+Pour chaque taille, observez :
+
+- la régularité de l'histogramme;
+- la stabilité de la densité empirique;
+- la proximité des statistiques observées avec les statistiques théoriques.
+
+Refaites la génération plusieurs fois pour chaque valeur de $n$.
+:::
+
+## Pourquoi l'application conserve le dernier échantillon
+
+Une particularité importante de l'application est que la partie théorique et
+l'échantillon ne sont pas régénérés automatiquement au même moment.
+
+Lorsque l'on modifie un paramètre dans le panneau de gauche, la distribution
+théorique du haut est immédiatement mise à jour.
+
+L'échantillon du bas, lui, reste inchangé jusqu'à ce que l'on clique de nouveau
+sur **Générer**.
+
+Cette distinction est volontaire.
+
+Elle permet de séparer clairement :
+
+- la distribution que l'on est actuellement en train de définir;
+- le dernier échantillon effectivement tiré.
+
+Si les paramètres ou la taille $n$ ont été modifiés depuis la dernière
+génération, l'application affiche un avertissement indiquant que l'échantillon
+ne correspond plus aux réglages courants.
+
+::: {.callout-important}
+## Une comparaison doit rester cohérente
+
+Le tableau théorie-observations conserve les paramètres qui ont réellement
+servi à produire le dernier échantillon.
+
+Ainsi, modifier ensuite les curseurs ne provoque pas une comparaison incorrecte
+entre une nouvelle distribution théorique et un ancien échantillon.
+:::
+
+## Activité : observer la variabilité d'échantillonnage
+
+### Étape 1 — Une population fixe
+
+Choisissez une famille **SU** et fixez des paramètres produisant une
+distribution clairement non normale.
+
+Conservez les mêmes paramètres pendant toute l'activité.
+
+### Étape 2 — Petit échantillon
+
+Fixez :
+
+$$
+n=20.
+$$
+
+Cliquez cinq fois sur **Générer**.
+
+À chaque génération, observez :
+
+- la forme de l'histogramme;
+- le Q-Q plot;
+- les quatre statistiques observées.
+
+**Question :** les cinq échantillons donnent-ils une impression identique de la
+population ?
+
+### Étape 3 — Échantillon moyen
+
+Passez à :
+
+$$
+n=100.
+$$
+
+Répétez l'expérience.
+
+**Question :** les résultats semblent-ils plus stables ?
+
+### Étape 4 — Grand échantillon
+
+Passez finalement à :
+
+$$
+n=1000.
+$$
+
+Générez plusieurs échantillons.
+
+**Question :** la forme empirique se rapproche-t-elle davantage de la densité
+théorique ? Les valeurs observées sont-elles généralement plus proches des
+valeurs théoriques ?
+
+## Ce qu'il faut retenir
+
+::: {.callout-tip}
+## Synthèse
+
+Une distribution théorique et un échantillon sont deux objets différents.
+
+La distribution théorique est déterminée exactement par sa famille et ses
+paramètres.
+
+Un échantillon est une réalisation aléatoire de cette distribution. Sa forme et
+ses statistiques varient donc d'une génération à l'autre.
+
+Lorsque $n$ augmente, les caractéristiques observées tendent généralement à se
+stabiliser autour de leurs valeurs théoriques.
+
+Cette distinction devient particulièrement importante dans le chapitre suivant,
+où nous inverserons le problème : au lieu de connaître la distribution et de
+générer des données, nous partirons des données pour **estimer la distribution
+de Johnson qui les décrit**.
+:::

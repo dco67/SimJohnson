@@ -1,0 +1,255 @@
+---
+title: "Synthèse"
+---
+
+La famille de Johnson fournit un cadre général pour représenter des
+distributions continues dont la forme ne correspond pas nécessairement à celle
+de la distribution normale. Sa souplesse vient moins d'une distribution
+particulière que d'un **système de transformations** reliant différentes
+familles à une variable normale standard.
+
+Tout au long de ce manuel, nous avons parcouru ce système dans les deux sens.
+Nous sommes d'abord partis d'une famille et de paramètres connus pour observer
+la distribution obtenue et générer des échantillons. Nous avons ensuite inversé
+la démarche en partant des observations pour estimer la famille et les
+paramètres qui permettent de les représenter.
+
+Ce dernier chapitre rassemble les idées essentielles et les replace dans une
+démarche d'analyse cohérente.
+
+## Ce que permet la famille de Johnson
+
+Le système de Johnson répond à une difficulté fréquente : les données continues
+peuvent présenter des formes très différentes. Certaines distributions sont
+symétriques, d'autres asymétriques; certaines sont non bornées, d'autres
+possèdent une borne inférieure ou sont limitées aux deux extrémités. Chercher à
+représenter toutes ces situations au moyen de la seule distribution normale
+serait inutilement restrictif.
+
+Les quatre familles étudiées couvrent des structures différentes. **SN**
+correspond au cas normal et sert de référence. **SL** représente une
+distribution bornée inférieurement. **SU** conserve un domaine non borné tout
+en permettant des formes beaucoup plus variées que la normale. **SB** représente
+une variable limitée à un intervalle.
+
+Le choix d'une famille concerne donc deux propriétés qu'il faut distinguer : le
+**domaine** des valeurs possibles et la **forme** de la distribution à
+l'intérieur de ce domaine. Cette distinction est particulièrement importante
+avec des données réelles, puisque les valeurs minimale et maximale observées
+dans un échantillon ne constituent pas nécessairement les bornes véritables de
+la variable.
+
+## De la forme aux paramètres
+
+Toutes les familles reposent sur quatre paramètres, $\gamma$, $\delta$, $\xi$
+et $\lambda$. Leur effet exact dépend de la transformation utilisée, mais la
+distinction entre paramètres de forme et paramètres de localisation et
+d'échelle fournit un premier cadre d'interprétation.
+
+Les paramètres $\gamma$ et $\delta$ agissent principalement sur la forme. Ils
+contribuent notamment à produire les différents degrés d'asymétrie et de
+kurtose accessibles au système de Johnson. Ils ne doivent cependant pas être
+interprétés comme des coefficients directs d'asymétrie ou de kurtose : leur
+effet dépend de la famille et de la combinaison des paramètres.
+
+Les paramètres $\xi$ et $\lambda$ agissent principalement sur la localisation
+et l'échelle. Le premier déplace la distribution, tandis que le second modifie
+son étendue. Dans les familles bornées, ils contribuent également à définir les
+limites du domaine. Ainsi, pour SB, les valeurs possibles de $X$ sont comprises
+entre $\xi$ et $\xi+\lambda$.
+
+L'exploration interactive constitue probablement la manière la plus simple de
+comprendre ces rôles. En modifiant un paramètre à la fois et en observant
+simultanément la densité, le Q-Q plot, l'asymétrie et l'excès de kurtose, on
+voit directement comment la transformation mathématique se traduit dans la
+forme de la distribution.
+
+## Des paramètres aux données
+
+Connaître une distribution théorique ne signifie pas que chaque échantillon qui
+en est tiré lui ressemblera parfaitement. Cette distinction entre population et
+échantillon est l'un des enseignements importants de l'application.
+
+Pour une famille et des paramètres fixes, la densité théorique demeure
+inchangée. En revanche, chaque pression sur **Générer** produit une nouvelle
+réalisation aléatoire. L'histogramme, le Q-Q plot et les statistiques observées
+peuvent donc varier alors même que la population n'a pas changé.
+
+La comparaison entre valeurs théoriques et observées permet de rendre cette
+variabilité concrète. La moyenne et l'écart-type fluctuent d'un échantillon à
+l'autre, tout comme l'asymétrie et l'excès de kurtose. Ces dernières
+caractéristiques peuvent être particulièrement instables lorsque $n$ est
+petit.
+
+Lorsque la taille de l'échantillon augmente, les caractéristiques empiriques
+tendent généralement à se stabiliser autour de leurs valeurs théoriques. Cette
+convergence explique pourquoi l'augmentation de $n$ améliore habituellement la
+précision avec laquelle la distribution sous-jacente peut être décrite et
+estimée.
+
+::: {.callout-note}
+## Une distinction fondamentale
+
+Une **distribution théorique** est entièrement déterminée par sa famille et ses
+paramètres.
+
+Un **échantillon** est une réalisation aléatoire de cette distribution.
+
+La différence entre les deux n'est pas un défaut : elle constitue précisément
+la variabilité d'échantillonnage sur laquelle repose une grande partie du
+raisonnement statistique.
+:::
+
+## Des données à la distribution
+
+L'ajustement inverse la direction de la simulation. Les observations sont
+maintenant connues, mais la distribution qui les décrit doit être estimée.
+
+Les trois méthodes disponibles dans l'application utilisent l'information de
+manières différentes. La méthode des moments s'appuie sur des caractéristiques
+comme la moyenne, la dispersion et la forme. La méthode des quantiles utilise
+la position de plusieurs points caractéristiques de la distribution. Le
+maximum de vraisemblance recherche les paramètres sous lesquels l'ensemble des
+observations est le plus vraisemblable.
+
+Ces méthodes peuvent conduire à des estimations différentes sans que l'une
+d'elles soit nécessairement « fausse ». Un échantillon fini contient une
+quantité limitée d'information et chaque méthode exploite cette information
+selon un critère particulier. La comparaison de plusieurs méthodes peut donc
+être instructive, surtout lorsque leurs résultats diffèrent suffisamment pour
+modifier la forme de la distribution ajustée.
+
+Avec des données simulées, les estimations peuvent être comparées aux paramètres
+ayant réellement servi à générer l'échantillon. Cette possibilité constitue un
+outil pédagogique précieux, mais elle disparaît avec des données réelles. Dans
+ce dernier cas, les paramètres véritables sont inconnus et l'analyse doit
+reposer sur la plausibilité du modèle et sa capacité à représenter les
+observations.
+
+## Estimer puis diagnostiquer
+
+Une procédure d'ajustement produit une famille et des paramètres, mais ce
+résultat ne constitue pas à lui seul une validation. Il faut ensuite confronter
+la distribution estimée aux données.
+
+L'histogramme et la densité ajustée permettent d'évaluer la forme globale. Le
+Q-Q plot de Johnson compare plus directement les quantiles observés et
+théoriques et permet notamment de repérer des écarts systématiques dans la
+région centrale ou dans les queues.
+
+Aucun de ces graphiques ne doit être interprété isolément. Une irrégularité
+locale dans un histogramme peut simplement provenir de l'échantillonnage, tout
+comme quelques points éloignés aux extrémités d'un Q-Q plot. La convergence de
+plusieurs indices fournit une base beaucoup plus solide pour juger de
+l'ajustement.
+
+Cette démarche explique également pourquoi l'application ne réduit pas le
+diagnostic à une p-value standard de Kolmogorov-Smirnov. Lorsque les paramètres
+de la distribution sont estimés à partir des mêmes données, l'utilisation
+mécanique de la distribution usuelle du test n'est pas appropriée. Surtout,
+une décision binaire ne permettrait pas de comprendre **où** le modèle réussit
+ou échoue à représenter les observations.
+
+## Une démarche complète
+
+L'ensemble du manuel peut être résumé par une progression en cinq étapes. Ces
+étapes ne constituent pas une procédure rigide, mais elles fournissent un cadre
+pour utiliser le système de Johnson de façon raisonnée.
+
+1. **Comprendre le domaine.** Déterminer si la variable est théoriquement non
+   bornée, bornée d'un côté ou limitée aux deux extrémités.
+2. **Explorer la forme.** Examiner la densité ou les données observées, le
+   Q-Q plot, l'asymétrie et l'excès de kurtose afin de comprendre les
+   caractéristiques importantes de la distribution.
+3. **Distinguer population et échantillon.** Garder à l'esprit que les
+   caractéristiques observées fluctuent et que cette variabilité dépend
+   notamment de la taille de l'échantillon.
+4. **Estimer la distribution.** Utiliser une méthode d'ajustement pour
+   déterminer une famille de Johnson et ses paramètres.
+5. **Diagnostiquer l'ajustement.** Confronter la distribution estimée aux
+   observations et examiner particulièrement les régions importantes pour
+   l'objectif de l'analyse.
+
+Cette progression relie les différents onglets de l'application. **Explorer**
+permet de comprendre les familles, les paramètres et la variabilité
+d'échantillonnage; **Ajustement** permet ensuite de résoudre le problème inverse
+et d'évaluer la distribution obtenue.
+
+## Bonnes pratiques
+
+Quelques principes simples permettent d'éviter les interprétations les plus
+fréquentes.
+
+- Ne pas choisir une famille uniquement à partir du minimum et du maximum
+  observés; le domaine théorique de la variable doit aussi être considéré.
+- Ne pas interpréter $\gamma$ et $\delta$ comme des mesures directes
+  d'asymétrie et de kurtose.
+- Ne pas attendre d'un échantillon qu'il reproduise exactement les
+  caractéristiques théoriques de sa population.
+- Ne pas considérer les paramètres estimés comme des valeurs connues lorsque
+  l'on travaille avec des données réelles.
+- Ne pas accepter un ajustement uniquement parce qu'une méthode numérique a
+  convergé; examiner également les graphiques de diagnostic.
+- Ne pas juger un modèle à partir d'un seul point ou d'une seule barre
+  d'histogramme; rechercher des écarts structurés et cohérents.
+- Tenir compte de l'usage du modèle : un écart dans une queue peut être peu
+  important pour décrire le centre de la distribution, mais crucial lorsqu'on
+  s'intéresse aux valeurs extrêmes.
+
+Ces principes dépassent le seul système de Johnson. Ils correspondent à une
+démarche générale de modélisation statistique dans laquelle l'estimation,
+l'exploration et le diagnostic sont des étapes complémentaires.
+
+## Pour aller plus loin
+
+Le présent manuel a volontairement privilégié la compréhension du système de
+Johnson et son utilisation dans l'application. Plusieurs prolongements sont
+possibles sans être nécessaires à une première maîtrise du sujet.
+
+On peut notamment étudier plus en détail les propriétés mathématiques des
+transformations, comparer les méthodes d'estimation par simulation répétée,
+examiner la précision des estimations selon la taille de l'échantillon ou la
+famille utilisée, et évaluer plus formellement l'ajustement au moyen de
+procédures de simulation ou de bootstrap.
+
+Une autre extension naturelle consiste à travailler sur des **cas concrets**.
+On peut alors partir de variables dont le domaine et la forme ont une
+interprétation substantielle, ajuster différentes distributions de Johnson et
+discuter de la qualité du modèle dans le contexte du problème étudié. Cette
+mise en œuvre permettrait de passer d'une compréhension du fonctionnement de
+l'outil à une véritable stratégie d'analyse.
+
+::: {.callout-tip}
+## Le fil conducteur
+
+Le système de Johnson peut finalement être résumé par deux parcours inverses :
+
+$$
+\text{paramètres}
+\longrightarrow
+\text{distribution}
+\longrightarrow
+\text{échantillon}
+$$
+
+et
+
+$$
+\text{échantillon}
+\longrightarrow
+\text{distribution estimée}
+\longrightarrow
+\text{diagnostic}.
+$$
+
+Comprendre ces deux parcours est plus important que mémoriser les formules de
+chaque famille. C'est cette logique que l'application cherche à rendre visible.
+:::
+
+## Références
+
+Le système de distributions utilisé dans ce manuel a été introduit par Johnson
+dans son article fondateur sur les systèmes de courbes de fréquence obtenues
+par transformation [@johnson1949]. Une présentation détaillée des
+distributions continues et du système de Johnson se trouve également dans
+l'ouvrage de Johnson, Kotz et Balakrishnan [@johnson1995].

@@ -1,0 +1,330 @@
+---
+title: "Explorer une distribution"
+---
+
+Le système de Johnson devient beaucoup plus facile à comprendre lorsqu'on
+observe directement l'effet des paramètres sur la forme d'une distribution.
+L'onglet **Explorer** de l'application est conçu précisément dans ce but.
+
+L'objectif de ce chapitre n'est donc pas d'ajouter de nouvelles formules, mais
+d'apprendre à lire les graphiques produits par l'application et à relier les
+changements observés aux familles et aux paramètres présentés au chapitre
+précédent.
+
+## Choisir une distribution
+
+L'exploration commence dans le panneau de gauche de l'application. On y choisit
+une famille de Johnson parmi **SN**, **SL**, **SU** et **SB**, puis les valeurs
+des quatre paramètres :
+
+- $\gamma$ et $\delta$, qui agissent principalement sur la forme;
+- $\xi$, qui agit principalement sur la localisation;
+- $\lambda$, qui agit principalement sur l'échelle.
+
+Les paramètres peuvent être saisis à l'aide de curseurs ou directement sous
+forme numérique.
+
+Dans un premier temps, il est préférable de travailler avec les curseurs. Ils
+permettent de modifier progressivement un paramètre et d'observer immédiatement
+les conséquences de cette modification sur les graphiques.
+
+::: {.callout-tip}
+## Une règle simple
+
+Modifiez **un seul paramètre à la fois**.
+
+Si plusieurs paramètres changent simultanément, il devient difficile de savoir
+lequel est responsable de la modification observée dans la distribution.
+:::
+
+## Lire la densité
+
+Le premier graphique de l'onglet **Explorer** représente la densité théorique
+de la distribution de Johnson définie par les paramètres courants.
+
+Une densité ne représente pas directement des fréquences observées. Elle décrit
+la manière dont la probabilité est répartie sur les différentes valeurs
+possibles de $X$.
+
+La surface totale sous la courbe est égale à 1 :
+
+$$
+\int_{-\infty}^{+\infty} f(x)\,dx = 1
+$$
+
+pour une distribution non bornée. Pour une distribution bornée, l'intégrale
+porte naturellement sur le domaine correspondant.
+
+La hauteur de la courbe indique donc les régions où les valeurs sont plus ou
+moins concentrées, mais elle ne doit pas être interprétée comme une probabilité
+associée à une valeur unique.
+
+### Déplacer la distribution avec $\xi$
+
+Le paramètre $\xi$ agit principalement sur la localisation.
+
+Dans l'application, choisissez d'abord **SN** et conservez les autres paramètres
+constants. Faites ensuite varier $\xi$.
+
+La courbe se déplace sur l'axe horizontal sans changement fondamental de sa
+forme. Une augmentation de $\xi$ déplace la distribution vers la droite; une
+diminution la déplace vers la gauche.
+
+Cette manipulation permet de distinguer clairement **où se trouve** une
+distribution de **quelle forme elle possède**.
+
+### Modifier l'échelle avec $\lambda$
+
+Le paramètre $\lambda$ agit principalement sur l'échelle.
+
+Lorsque $\lambda$ augmente, la distribution s'étend davantage sur l'axe
+horizontal. Lorsque $\lambda$ diminue, elle devient plus concentrée.
+
+Comme la surface totale sous une densité doit rester égale à 1, une distribution
+plus étendue tend également à présenter une courbe moins élevée.
+
+::: {.callout-note}
+## Localisation et échelle
+
+Les paramètres $\xi$ et $\lambda$ jouent des rôles comparables à ceux d'un
+paramètre de position et d'un paramètre d'échelle dans d'autres familles de
+distributions.
+
+Ils ne doivent toutefois pas être assimilés automatiquement à la moyenne et à
+l'écart-type de $X$. Les relations exactes dépendent de la famille Johnson et
+des paramètres de forme.
+:::
+
+## Observer les paramètres de forme
+
+Les paramètres $\gamma$ et $\delta$ sont plus difficiles à interpréter
+directement, car leurs effets dépendent de la famille choisie.
+
+Contrairement à $\xi$ et $\lambda$, ils ne correspondent pas simplement à un
+déplacement ou à un changement uniforme d'échelle.
+
+Pour les étudier, il est donc particulièrement utile de comparer plusieurs
+valeurs dans l'application.
+
+### Faire varier $\gamma$
+
+Choisissez par exemple une famille **SU** ou **SB**, puis faites varier
+$\gamma$ en maintenant $\delta$, $\xi$ et $\lambda$ constants.
+
+Selon la famille et les autres paramètres, la distribution peut devenir plus
+ou moins asymétrique. La masse de probabilité peut se concentrer davantage
+d'un côté et les deux queues peuvent présenter des comportements différents.
+
+Il serait cependant incorrect de considérer $\gamma$ comme un coefficient
+d'asymétrie. Il s'agit d'un paramètre de la transformation Johnson dont l'effet
+se manifeste dans la forme résultante de la distribution.
+
+### Faire varier $\delta$
+
+Le paramètre $\delta$ est toujours positif :
+
+$$
+\delta>0.
+$$
+
+Sa modification agit également sur la forme de la distribution et sur
+l'intensité de la transformation qui relie $X$ à la variable normale
+standardisée $Z$.
+
+Son effet peut être très différent selon que l'on travaille avec SL, SU ou SB.
+L'observation graphique est donc particulièrement utile pour comprendre son
+rôle.
+
+::: {.callout-tip}
+## Expérience suggérée
+
+Choisissez **SU** avec $\xi=0$ et $\lambda=1$.
+
+1. Conservez $\delta$ constant et faites varier $\gamma$.
+2. Revenez aux valeurs initiales.
+3. Conservez ensuite $\gamma$ constant et faites varier $\delta$.
+
+Comparez les deux séries de transformations de la courbe. L'objectif n'est pas
+de mémoriser une correspondance mécanique entre un paramètre et une forme,
+mais de constater que $\gamma$ et $\delta$ agissent conjointement sur la
+géométrie de la distribution.
+:::
+
+## Comparer à la distribution normale
+
+Le second graphique de la partie supérieure de l'onglet **Explorer** est
+intitulé **Écart par rapport à la normalité**.
+
+Il compare les quantiles théoriques de la distribution de Johnson aux quantiles
+d'une distribution normale.
+
+Si les deux distributions ont une forme semblable, les points se trouvent près
+de la droite de référence. C'est notamment ce que l'on observe avec la famille
+SN.
+
+Lorsque la distribution de Johnson s'écarte de la normalité, les points
+s'éloignent systématiquement de cette droite.
+
+Ce graphique permet donc d'observer des différences de forme qui peuvent être
+moins évidentes dans la seule courbe de densité.
+
+### Que signifie la forme du Q-Q plot ?
+
+Un Q-Q plot doit être lu globalement.
+
+Des écarts dans la partie centrale indiquent que les distributions diffèrent
+dans la région où se trouvent les observations les plus fréquentes.
+
+Des écarts aux extrémités indiquent plutôt des différences dans les queues.
+
+Une courbure systématique traduit une différence de forme entre les deux
+distributions.
+
+::: {.callout-note}
+## Il s'agit ici d'un Q-Q plot théorique
+
+Dans la partie supérieure de l'application, les quantiles de Johnson sont
+**théoriques**. Le graphique ne représente pas encore un échantillon.
+
+Il montre comment la distribution de Johnson actuellement définie diffère
+d'une distribution normale.
+
+Les Q-Q plots construits à partir d'observations seront étudiés dans le
+chapitre suivant.
+:::
+
+## Asymétrie et excès de kurtose
+
+Sous les graphiques théoriques, l'application propose une **lecture guidée**
+fondée notamment sur l'asymétrie et l'excès de kurtose de la distribution.
+
+Ces deux mesures décrivent des aspects différents de sa forme.
+
+### L'asymétrie
+
+Une distribution symétrique présente une asymétrie proche de 0.
+
+Une asymétrie positive indique généralement une queue droite plus étendue :
+
+$$
+\text{asymétrie} > 0.
+$$
+
+Une asymétrie négative indique au contraire une queue gauche plus étendue :
+
+$$
+\text{asymétrie} < 0.
+$$
+
+La valeur 0 constitue donc une référence naturelle pour juger de la symétrie.
+
+### L'excès de kurtose
+
+La kurtose décrit notamment la manière dont la masse de probabilité et les
+queues d'une distribution diffèrent de celles de la normale.
+
+Dans l'application, on utilise **l'excès de kurtose** :
+
+$$
+\text{excès de kurtose} = \beta_2 - 3.
+$$
+
+Cette convention est pratique parce que la distribution normale possède alors
+un excès de kurtose égal à 0.
+
+Ainsi :
+
+- un excès proche de 0 indique une kurtose voisine de celle de la normale;
+- un excès positif indique une kurtose supérieure à celle de la normale;
+- un excès négatif indique une kurtose inférieure à celle de la normale.
+
+::: {.callout-important}
+## Une même référence : zéro
+
+L'asymétrie et l'excès de kurtose ont tous deux **0 comme valeur de référence** :
+
+- asymétrie $=0$ : distribution symétrique;
+- excès de kurtose $=0$ : même kurtose que la normale.
+
+Cette convention facilite la comparaison des caractéristiques de forme.
+:::
+
+## Relier les trois sources d'information
+
+L'exploration d'une distribution ne devrait pas reposer sur un seul nombre ou
+sur un seul graphique.
+
+L'application fournit trois sources d'information complémentaires :
+
+1. **la densité**, qui montre directement la forme de la distribution;
+2. **le Q-Q plot**, qui montre comment cette forme s'écarte de la normale;
+3. **l'asymétrie et l'excès de kurtose**, qui résument numériquement certains
+   aspects de cette forme.
+
+Ces informations doivent être interprétées ensemble.
+
+Par exemple, une asymétrie positive devrait être compatible avec la forme de
+la densité et avec les écarts observés dans le Q-Q plot. Les indicateurs
+numériques servent alors à préciser ce que les graphiques permettent déjà
+d'observer.
+
+## Activité d'exploration
+
+Cette activité permet de consolider les notions du chapitre sans chercher à
+obtenir une valeur particulière.
+
+### Étape 1 — Le cas normal
+
+Choisissez la famille **SN**.
+
+Conservez d'abord les valeurs par défaut et observez :
+
+- la densité;
+- le Q-Q plot;
+- l'asymétrie;
+- l'excès de kurtose.
+
+Modifiez ensuite $\xi$, puis $\lambda$, un paramètre à la fois.
+
+**Question :** quelles caractéristiques changent et lesquelles demeurent
+essentiellement les mêmes ?
+
+### Étape 2 — Une distribution non bornée non normale
+
+Choisissez ensuite **SU**.
+
+Faites varier successivement $\gamma$ et $\delta$.
+
+Observez simultanément la densité, le Q-Q plot et la lecture guidée.
+
+**Question :** quels changements sont les plus faciles à détecter dans la
+densité ? Lesquels apparaissent plus clairement dans le Q-Q plot ?
+
+### Étape 3 — Observer les bornes
+
+Comparez finalement **SL** et **SB**.
+
+Examinez les valeurs possibles de $X$ sur l'axe horizontal et modifiez $\xi$
+et $\lambda$.
+
+**Question :** comment ces paramètres influencent-ils le domaine de la
+distribution dans chacune des deux familles ?
+
+::: {.callout-tip}
+## Ce qu'il faut retenir
+
+À ce stade, il n'est pas nécessaire de savoir reconnaître parfaitement une
+famille Johnson à partir de la seule forme d'une courbe.
+
+L'objectif est plutôt de comprendre que :
+
+- la famille détermine notamment le domaine et le type de transformation;
+- $\xi$ et $\lambda$ agissent principalement sur la localisation et l'échelle;
+- $\gamma$ et $\delta$ agissent principalement sur la forme;
+- la densité, le Q-Q plot, l'asymétrie et la kurtose fournissent des lectures
+  complémentaires.
+
+Le chapitre suivant introduit une distinction essentielle : celle entre cette
+**distribution théorique** et les **observations obtenues lorsqu'on en tire un
+échantillon**.
+:::

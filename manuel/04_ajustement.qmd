@@ -1,0 +1,362 @@
+---
+title: "Ajuster une distribution de Johnson"
+---
+
+Dans les chapitres précédents, nous connaissions la distribution de départ. Nous
+choisissions une famille de Johnson, fixions ses paramètres, puis générions des
+observations. L'ajustement statistique pose le problème dans le sens inverse :
+les observations sont connues, mais la distribution qui les a produites ne
+l'est pas.
+
+Il faut alors déterminer quelle famille de Johnson décrit le mieux les données
+et estimer les valeurs de ses paramètres. L'onglet **Ajustement** de
+l'application permet d'examiner cette démarche à l'aide de trois méthodes :
+les moments, les quantiles et le maximum de vraisemblance.
+
+## Le problème inverse
+
+Supposons que l'on dispose d'un échantillon
+
+$$
+X_1, X_2, \ldots, X_n.
+$$
+
+On souhaite représenter sa distribution au moyen du système de Johnson. Il faut
+alors estimer la famille — SN, SL, SU ou SB — ainsi que les quatre paramètres
+$\gamma$, $\delta$, $\xi$ et $\lambda$.
+
+Dans une simulation, cette situation est particulièrement instructive puisque
+les paramètres ayant servi à générer les données sont connus. On peut donc
+comparer la distribution estimée à la distribution réelle. Avec des données
+chargées à partir d'un fichier, cette comparaison n'est évidemment plus
+possible : les paramètres véritables sont inconnus et l'objectif même de
+l'analyse consiste à les estimer.
+
+L'ajustement ne doit donc pas être confondu avec l'exploration effectuée dans
+les chapitres précédents. Dans l'exploration, les paramètres déterminaient les
+données. Dans l'ajustement, ce sont les données qui servent à déterminer les
+paramètres.
+
+::: {.callout-note}
+## Deux directions complémentaires
+
+La simulation suit la direction :
+
+$$
+\text{famille et paramètres}
+\longrightarrow
+\text{distribution}
+\longrightarrow
+\text{données}.
+$$
+
+L'ajustement suit la direction inverse :
+
+$$
+\text{données}
+\longrightarrow
+\text{famille et paramètres estimés}.
+$$
+
+L'application permet de parcourir ces deux directions, ce qui aide à comprendre
+la différence entre un modèle connu et un modèle estimé.
+:::
+
+## Choisir une méthode d'ajustement
+
+L'onglet **Ajustement** propose trois méthodes. Elles poursuivent le même
+objectif général, mais n'utilisent pas l'information contenue dans
+l'échantillon de la même manière. Il n'est donc pas surprenant qu'elles puissent
+produire des estimations légèrement différentes à partir des mêmes données.
+
+Dans l'application, une courte explication apparaît lorsque l'on sélectionne
+une méthode. Le choix peut ainsi être fait en comprenant le principe de
+l'estimation plutôt qu'en considérant simplement les méthodes comme trois
+options interchangeables.
+
+## La méthode des moments
+
+La méthode des moments cherche une distribution de Johnson dont les premiers
+moments reproduisent aussi bien que possible ceux qui sont observés dans
+l'échantillon. Elle s'appuie donc directement sur des caractéristiques déjà
+rencontrées dans l'application : la moyenne, la dispersion, l'asymétrie et la
+kurtose.
+
+De manière générale, la méthode des moments consiste à rapprocher des moments
+empiriques
+
+$$
+m_k = \frac{1}{n}\sum_{i=1}^{n}X_i^k
+$$
+
+des moments correspondants de la distribution théorique. Dans le système de
+Johnson, les premiers moments fournissent de l'information sur la localisation,
+la dispersion et la forme de la distribution, ce qui permet de déterminer une
+famille et ses paramètres.
+
+Cette approche est pédagogiquement intuitive parce qu'elle relie directement
+l'ajustement aux statistiques descriptives. Elle rappelle toutefois aussi une
+limite importante observée au chapitre précédent : les mesures d'asymétrie et
+de kurtose peuvent être instables dans les petits échantillons. Un ajustement
+fondé sur les moments peut donc être sensible aux fluctuations de ces
+caractéristiques empiriques.
+
+::: {.callout-tip}
+## À essayer
+
+Générez un petit échantillon à partir d'une distribution nettement non normale,
+puis ajustez-le par la méthode des moments. Régénérez ensuite un échantillon
+avec les mêmes paramètres et répétez l'ajustement.
+
+Les estimations peuvent changer même si la population théorique n'a pas changé,
+car les moments observés varient eux aussi d'un échantillon à l'autre.
+:::
+
+## La méthode des quantiles
+
+La méthode des quantiles décrit la distribution à partir de la position de
+plusieurs points de sa fonction de répartition. Au lieu de résumer directement
+les données par leurs premiers moments, elle utilise donc des valeurs qui
+partagent la distribution en proportions déterminées.
+
+Un quantile d'ordre $p$ est une valeur $Q(p)$ telle qu'une proportion $p$ de la
+distribution se trouve en dessous de cette valeur. La médiane correspond par
+exemple à
+
+$$
+Q(0.50).
+$$
+
+D'autres quantiles décrivent les régions inférieures et supérieures de la
+distribution. Leur position relative fournit de l'information sur la
+localisation, l'échelle et la forme générale des données.
+
+Dans le contexte du système de Johnson, l'utilisation de plusieurs quantiles
+permet de rechercher une transformation dont la distribution reproduit ces
+positions empiriques. L'approche est différente de celle des moments, mais
+l'objectif reste le même : déterminer une famille et des paramètres compatibles
+avec les observations.
+
+L'application utilise également la méthode des quantiles lorsqu'un fichier de
+données est chargé. Cet ajustement automatique sert d'**estimation initiale**
+afin de positionner immédiatement la famille et les paramètres dans
+l'interface. Il ne remplace pas l'analyse effectuée dans l'onglet
+**Ajustement**, où l'utilisateur choisit explicitement la méthode qu'il souhaite
+examiner.
+
+::: {.callout-note}
+## Estimation initiale et ajustement analytique
+
+Lorsqu'un fichier est chargé, l'estimation par quantiles affichée dans le
+panneau de gauche fournit un point de départ pour représenter les données.
+
+L'onglet **Ajustement** constitue une étape distincte. Il permet de choisir la
+méthode d'estimation et d'examiner ensuite les paramètres obtenus ainsi que la
+qualité de l'ajustement.
+:::
+
+## Le maximum de vraisemblance
+
+La méthode du maximum de vraisemblance utilise l'ensemble des observations pour
+rechercher les paramètres sous lesquels les données observées sont les plus
+vraisemblables. Elle repose sur une logique différente de celle des moments ou
+des quantiles : elle ne cherche pas d'abord à reproduire quelques résumés de
+l'échantillon, mais évalue directement la compatibilité des observations avec
+les valeurs possibles des paramètres.
+
+Si la densité d'une distribution de Johnson est notée $f(x;\theta)$, où
+$\theta$ représente l'ensemble des paramètres à estimer, la vraisemblance
+s'écrit :
+
+$$
+L(\theta)
+=
+\prod_{i=1}^{n} f(X_i;\theta).
+$$
+
+L'estimation par maximum de vraisemblance recherche la valeur de $\theta$ qui
+maximise cette quantité. En pratique, les calculs utilisent généralement la
+log-vraisemblance :
+
+$$
+\ell(\theta)
+=
+\sum_{i=1}^{n}\log f(X_i;\theta),
+$$
+
+car une somme de logarithmes est plus facile à manipuler numériquement qu'un
+produit d'un grand nombre de densités.
+
+Dans l'application, l'utilisateur n'a pas à effectuer cette optimisation
+manuellement. L'intérêt pédagogique est de comprendre ce qui distingue cette
+méthode : les paramètres sont choisis de façon à rendre l'ensemble des
+observations aussi compatible que possible avec le modèle ajusté.
+
+## Trois méthodes, un même objectif
+
+Les trois méthodes utilisent donc des portes d'entrée différentes vers la même
+distribution. Les moments s'appuient sur des résumés de la forme, les quantiles
+sur la position de points caractéristiques de la distribution, et le maximum de
+vraisemblance sur la compatibilité globale des observations avec le modèle.
+
+Il ne faut pas s'attendre à ce qu'elles produisent toujours exactement les
+mêmes paramètres. Dans un échantillon fini, chacune réagit différemment aux
+particularités des données. Les différences entre méthodes sont elles-mêmes
+instructives : elles rappellent qu'un ajustement est une estimation et non la
+récupération mécanique d'une vérité parfaitement observable.
+
+| Méthode | Information principalement utilisée | Idée générale |
+|---|---|---|
+| Moments | Moyenne, dispersion et forme | Reproduire les premiers moments |
+| Quantiles | Positions dans la distribution | Reproduire des quantiles empiriques |
+| Maximum de vraisemblance | Ensemble des observations | Maximiser la vraisemblance des données |
+
+## Estimer la famille et les paramètres
+
+Après avoir choisi une méthode et cliqué sur **Ajuster la distribution**,
+l'application présente la famille retenue et les quatre paramètres estimés.
+
+Le résultat peut par exemple prendre la forme :
+
+$$
+\widehat{\gamma},\qquad
+\widehat{\delta},\qquad
+\widehat{\xi},\qquad
+\widehat{\lambda}.
+$$
+
+Le symbole $\widehat{\phantom{\gamma}}$ rappelle qu'il s'agit d'estimations.
+Ces valeurs ne doivent pas être interprétées isolément. La famille estimée est
+tout aussi importante, puisque la signification géométrique des paramètres
+dépend de la transformation Johnson utilisée.
+
+Les paramètres $\widehat{\xi}$ et $\widehat{\lambda}$ décrivent principalement
+la localisation et l'échelle de la distribution ajustée, tandis que
+$\widehat{\gamma}$ et $\widehat{\delta}$ interviennent principalement dans sa
+forme. Comme au chapitre 1, il faut éviter de transformer cette distinction en
+règle mécanique : les quatre paramètres participent ensemble à la distribution
+finale.
+
+## Comparer estimation et paramètres de génération
+
+Lorsque les données ont été générées dans l'application, une information
+supplémentaire est disponible : nous connaissons les paramètres qui ont
+réellement produit l'échantillon. L'ajustement peut alors être utilisé comme une
+petite expérience statistique.
+
+Supposons que les données aient été générées avec les paramètres
+
+$$
+\gamma,\qquad
+\delta,\qquad
+\xi,\qquad
+\lambda.
+$$
+
+L'ajustement produit ensuite
+
+$$
+\widehat{\gamma},\qquad
+\widehat{\delta},\qquad
+\widehat{\xi},\qquad
+\widehat{\lambda}.
+$$
+
+Il serait exceptionnel que chaque estimation soit exactement égale au
+paramètre correspondant. Les données contiennent de la variabilité
+d'échantillonnage et l'ajustement travaille uniquement à partir de ces
+observations. Une différence entre un paramètre réel et son estimation est donc
+attendue.
+
+L'application conserve précisément les paramètres qui ont servi à produire le
+dernier échantillon. Si les curseurs sont modifiés après la génération, ces
+nouvelles valeurs ne remplacent pas rétroactivement les paramètres réels de
+l'échantillon. La comparaison entre estimation et génération demeure ainsi
+cohérente.
+
+Lorsque des différences importantes apparaissent, l'application peut les
+signaler. Cet avertissement ne signifie pas nécessairement que la procédure
+d'ajustement a échoué. Il invite plutôt à examiner la taille de l'échantillon,
+sa forme particulière et la méthode utilisée.
+
+::: {.callout-important}
+## Les vrais paramètres ne sont connus qu'en simulation
+
+Avec des données générées, on peut demander : **l'ajustement retrouve-t-il les
+paramètres qui ont produit les observations ?**
+
+Avec des données réelles, cette question n'est pas accessible. Les paramètres
+de population sont inconnus; c'est précisément pour cette raison qu'ils sont
+estimés.
+
+Il serait donc incorrect d'interpréter les paramètres affichés dans le panneau
+comme une « vérité » à laquelle l'ajustement devrait nécessairement revenir
+lorsqu'un fichier externe est analysé.
+:::
+
+## L'effet de la taille de l'échantillon
+
+La qualité de la récupération des paramètres dépend notamment de la quantité
+d'information disponible. Avec un petit $n$, un échantillon peut s'écarter
+sensiblement de sa population et conduire à des estimations assez différentes
+des paramètres de génération. Lorsque $n$ augmente, les données décrivent
+généralement plus fidèlement la distribution sous-jacente et les estimations
+tendent à devenir plus stables.
+
+Cette idée peut être étudiée directement dans l'application. Il suffit de
+conserver une même famille et les mêmes paramètres, puis de répéter
+l'ajustement avec des échantillons de tailles différentes. Il est préférable de
+faire plusieurs générations pour chaque taille, car une seule réalisation peut
+toujours être exceptionnellement proche ou éloignée de la population.
+
+::: {.callout-tip}
+## Activité : peut-on retrouver les paramètres ?
+
+Choisissez une famille **SU** ou **SB** et fixez des paramètres qui produisent
+une distribution clairement non normale. Commencez avec $n=30$, générez un
+échantillon et ajustez-le successivement avec les trois méthodes.
+
+Notez la famille retenue et les paramètres estimés. Régénérez ensuite les
+données avec les mêmes paramètres, puis recommencez. Enfin, répétez
+l'expérience avec $n=500$.
+
+L'objectif n'est pas de désigner systématiquement une méthode « gagnante », mais
+d'observer trois phénomènes : les estimations varient d'un échantillon à
+l'autre, les méthodes peuvent différer, et l'augmentation de $n$ tend
+généralement à stabiliser les résultats.
+:::
+
+## L'ajustement ne se résume pas aux paramètres
+
+Obtenir une famille et quatre paramètres ne suffit pas pour conclure que le
+modèle décrit correctement les données. Une procédure d'estimation fournit
+toujours un résultat lorsque les conditions numériques le permettent, mais ce
+résultat doit encore être confronté aux observations.
+
+Une distribution ajustée peut reproduire correctement la région centrale tout
+en décrivant moins bien les queues. Elle peut également présenter des écarts
+systématiques que les seules valeurs des paramètres ne permettent pas de
+détecter.
+
+C'est pourquoi l'onglet **Ajustement** ne s'arrête pas au tableau des
+paramètres. Il présente aussi un histogramme avec la densité ajustée et un
+Q-Q plot construit par rapport à la distribution de Johnson estimée. Ces deux
+graphiques constituent l'objet du chapitre suivant.
+
+::: {.callout-tip}
+## Ce qu'il faut retenir
+
+Ajuster une distribution de Johnson consiste à résoudre le problème inverse de
+la simulation : on part des observations pour estimer une famille et ses
+paramètres.
+
+Les méthodes des moments, des quantiles et du maximum de vraisemblance
+utilisent l'information de manière différente et peuvent donc conduire à des
+estimations différentes. Avec des données simulées, les paramètres estimés
+peuvent être comparés aux paramètres de génération; avec des données réelles,
+ces derniers sont inconnus.
+
+Dans tous les cas, l'estimation des paramètres n'est qu'une partie de
+l'analyse. Il faut ensuite vérifier si la distribution ajustée décrit
+effectivement les données.
+:::

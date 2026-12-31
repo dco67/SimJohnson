@@ -1,0 +1,263 @@
+---
+title: "Utiliser ses propres données"
+---
+
+La simulation permet de comprendre le fonctionnement du système de Johnson dans
+une situation privilégiée : la famille et les paramètres qui ont produit les
+observations sont connus. Avec des données réelles, cette information disparaît.
+On dispose d'une série de valeurs observées et l'on cherche à déterminer si une
+distribution de Johnson peut les représenter de façon satisfaisante.
+
+L'application permet de passer directement de la simulation à cette situation.
+Le changement est conceptuellement important : il n'existe plus de « vrais
+paramètres » auxquels comparer les estimations. L'analyse repose désormais sur
+les caractéristiques des données, les résultats de l'ajustement et le
+diagnostic graphique.
+
+## Préparer le fichier
+
+L'application accepte un fichier au format CSV contenant une variable numérique
+appelée `x`. La structure la plus simple est donc :
+
+```text
+x
+12.4
+10.8
+15.1
+13.7
+...
+```
+
+Chaque ligne correspond à une observation. Le nom `x` doit apparaître dans la
+première ligne du fichier et les valeurs utilisées pour l'ajustement doivent
+être numériques.
+
+Il n'est pas nécessaire que le fichier contienne uniquement cette variable,
+mais l'application utilise la colonne `x` pour l'analyse. Pour une première
+utilisation, un fichier limité à cette seule colonne réduit les risques
+d'erreur et rend sa structure immédiatement visible.
+
+::: {.callout-tip}
+## Un fichier compatible peut être créé par l'application
+
+Les données générées dans l'application peuvent être téléchargées au format
+CSV. Le fichier obtenu contient précisément une variable `x` et peut ensuite
+être rechargé dans l'application.
+
+Cette possibilité est utile pour vérifier le fonctionnement du mode
+**Données chargées** avant d'utiliser un fichier externe.
+:::
+
+## Charger les données
+
+Dans le panneau de gauche, sélectionnez **Chargées** plutôt que **Générées**,
+puis choisissez le fichier CSV. L'application lit la variable `x` et utilise
+ses valeurs comme échantillon observé.
+
+À partir de ce moment, la logique n'est plus celle de la génération. Les
+paramètres affichés dans l'interface ne décrivent pas une population connue qui
+aurait produit les données. Ils doivent être considérés comme des paramètres
+estimés à partir de l'échantillon.
+
+Cette distinction est importante lorsque l'on interprète les résultats. Avec
+des données simulées, une différence entre paramètres estimés et paramètres de
+génération peut être mesurée parce que les seconds sont connus. Avec un fichier
+externe, aucune comparaison de ce type n'est possible.
+
+## L'estimation initiale par quantiles
+
+Dès le chargement du fichier, l'application effectue une estimation initiale
+par la méthode des quantiles. La famille de Johnson retenue et les valeurs
+estimées de $\gamma$, $\delta$, $\xi$ et $\lambda$ sont affichées dans le
+panneau de gauche.
+
+Cette estimation a une fonction pratique : elle permet à l'application de
+positionner immédiatement une distribution de Johnson compatible avec les
+données et de fournir un point de départ pour leur exploration. Elle ne doit
+pas être confondue avec une conclusion définitive sur la meilleure méthode
+d'ajustement.
+
+L'utilisateur peut ensuite se rendre dans l'onglet **Ajustement**, choisir
+explicitement une méthode et examiner les résultats correspondants. La
+séparation entre ces deux étapes évite qu'une procédure automatique effectuée
+au chargement du fichier soit interprétée comme une décision analytique
+irrévocable.
+
+::: {.callout-note}
+## Pourquoi les quantiles au chargement ?
+
+Dans l'application, la méthode des quantiles sert d'**estimation initiale**.
+Elle fournit rapidement une famille et des paramètres permettant de représenter
+les données.
+
+L'analyse proprement dite reste ouverte : les moments, les quantiles et le
+maximum de vraisemblance peuvent ensuite être examinés dans l'onglet
+**Ajustement**.
+:::
+
+## Examiner d'abord les données
+
+Avant de choisir une méthode d'ajustement, il est utile d'observer les données
+chargées. L'histogramme permet d'examiner leur forme générale et la densité
+empirique en fournit une représentation plus lisse. La densité normale
+superposée sert de référence pour repérer une asymétrie ou d'autres écarts
+visibles à la normalité.
+
+Le Q-Q plot complète cette première lecture. Des points proches de la droite
+indiquent une forme approximativement compatible avec la normale, tandis qu'une
+courbure ou des écarts systématiques suggèrent qu'une distribution plus souple
+pourrait être utile.
+
+Cette étape exploratoire ne sert pas à choisir à l'œil les quatre paramètres de
+Johnson. Elle permet plutôt de comprendre le problème que l'ajustement devra
+résoudre. Une distribution très asymétrique, des queues particulières ou des
+bornes naturelles sont autant d'éléments qui donnent un contexte aux résultats
+obtenus ensuite.
+
+## Tenir compte du domaine de la variable
+
+Le chapitre 1 a montré que les familles de Johnson diffèrent notamment par leur
+domaine. Cette information demeure pertinente lorsque l'on travaille avec des
+données réelles, mais il faut distinguer les **valeurs observées dans
+l'échantillon** des **valeurs théoriquement possibles pour la variable**.
+
+Par exemple, le fait qu'un échantillon ne contienne aucune valeur négative ne
+signifie pas nécessairement que la variable est bornée à zéro. L'absence de
+valeurs négatives peut simplement être une caractéristique de cet échantillon.
+À l'inverse, certaines variables possèdent des limites imposées par leur
+définition ou leur mode de mesure; cette information substantielle doit être
+prise en considération dans l'interprétation d'une famille ajustée.
+
+Le domaine théorique constitue donc une information externe aux seuls
+graphiques. Il aide à juger si la famille proposée possède une structure
+plausible pour la variable étudiée.
+
+::: {.callout-important}
+## L'échantillon ne définit pas à lui seul le domaine
+
+Les valeurs minimale et maximale observées ne sont pas nécessairement les
+bornes de la population.
+
+Avant d'interpréter une famille SL ou SB, demandez-vous si la variable possède
+réellement une ou deux limites naturelles, et non simplement si l'échantillon
+observé semble limité.
+:::
+
+## Choisir une méthode d'ajustement
+
+Dans l'onglet **Ajustement**, sélectionnez l'une des trois méthodes étudiées au
+chapitre 4, puis cliquez sur **Ajuster la distribution**. L'application estime
+la famille et les paramètres à partir du fichier chargé.
+
+La méthode des moments cherche à reproduire les principales caractéristiques
+de forme de l'échantillon. La méthode des quantiles utilise la position de
+plusieurs points de la distribution, tandis que le maximum de vraisemblance
+recherche les paramètres sous lesquels l'ensemble des observations est le plus
+vraisemblable.
+
+Il n'est pas nécessaire de considérer le premier ajustement comme définitif.
+Lorsque l'enjeu le justifie, on peut appliquer plusieurs méthodes aux mêmes
+données et examiner si leurs conclusions sont semblables. Une forte stabilité
+de la famille et de la forme ajustée est informative; des différences marquées
+invitent au contraire à regarder plus attentivement les données et les
+diagnostics.
+
+## Interpréter les paramètres estimés
+
+Le tableau des paramètres présente $\widehat{\gamma}$, $\widehat{\delta}$,
+$\widehat{\xi}$ et $\widehat{\lambda}$ ainsi que la famille retenue. Ces
+estimations décrivent ensemble la distribution ajustée; aucune ne doit être
+interprétée indépendamment de la famille.
+
+Les paramètres $\widehat{\xi}$ et $\widehat{\lambda}$ décrivent principalement
+la localisation et l'échelle, alors que $\widehat{\gamma}$ et
+$\widehat{\delta}$ contribuent principalement à la forme. Pour une famille
+bornée, les paramètres de localisation et d'échelle contribuent également à
+déterminer les limites du domaine.
+
+Avec des données réelles, il n'existe généralement aucune raison d'attendre une
+valeur particulière pour chacun de ces paramètres. Leur rôle principal est de
+définir la distribution ajustée. L'interprétation substantielle doit donc
+porter davantage sur la forme obtenue, son domaine et sa capacité à reproduire
+les observations que sur la valeur isolée d'un paramètre.
+
+## Diagnostiquer l'ajustement
+
+Après l'estimation, appliquez la démarche du chapitre précédent. Examinez
+d'abord l'histogramme et la densité de Johnson ajustée afin de juger de la
+concordance générale. Regardez ensuite le Q-Q plot pour déterminer si les
+écarts entre quantiles observés et théoriques présentent une structure
+systématique.
+
+Une attention particulière doit être portée aux queues lorsque celles-ci ont
+une importance pratique. Une distribution qui décrit bien le centre des
+données peut être moins satisfaisante pour estimer des probabilités extrêmes.
+À l'inverse, quelques observations éloignées ne suffisent pas nécessairement à
+remettre en cause l'ensemble de l'ajustement, surtout lorsque l'échantillon est
+petit.
+
+Le diagnostic ne consiste donc pas à chercher une perfection graphique. Il
+s'agit d'évaluer si le modèle représente suffisamment bien les caractéristiques
+des données qui sont importantes pour l'analyse.
+
+## Une démarche d'analyse
+
+L'utilisation de données réelles peut être organisée en une séquence simple.
+Cette séquence évite de passer directement du chargement d'un fichier à
+l'acceptation automatique des paramètres proposés.
+
+1. **Préparer les données.** Vérifier que le fichier CSV contient une variable
+   numérique `x` et que les valeurs correspondent bien à la variable que l'on
+   souhaite analyser.
+2. **Observer l'échantillon.** Examiner l'histogramme et le Q-Q plot afin de
+   comprendre la forme générale des données et leurs écarts éventuels à la
+   normalité.
+3. **Considérer le domaine.** Se demander quelles valeurs la variable peut
+   théoriquement prendre et si elle possède des bornes naturelles.
+4. **Examiner l'estimation initiale.** Utiliser l'ajustement par quantiles
+   affiché au chargement comme point de départ, sans le traiter comme une
+   conclusion définitive.
+5. **Ajuster explicitement.** Choisir une méthode dans l'onglet **Ajustement**
+   et examiner la famille et les paramètres obtenus.
+6. **Diagnostiquer.** Confronter la densité ajustée à l'histogramme et examiner
+   le Q-Q plot de Johnson.
+7. **Comparer au besoin.** Répéter l'ajustement avec une autre méthode lorsque
+   les résultats sont incertains ou lorsque l'objectif de l'analyse justifie
+   une vérification supplémentaire.
+
+Cette démarche met l'accent sur le raisonnement plutôt que sur la production
+automatique d'un ensemble de paramètres. Le système de Johnson devient ainsi
+un modèle que l'on examine et que l'on confronte aux données, plutôt qu'une
+simple transformation numérique.
+
+## Exemple de parcours dans l'application
+
+Pour se familiariser avec le mode **Données chargées**, une stratégie simple
+consiste à partir d'un échantillon dont l'origine est encore connue. Générez
+d'abord des observations dans l'application à partir d'une famille SU ou SB,
+puis téléchargez-les au format CSV.
+
+Passez ensuite en mode **Chargées** et rechargez ce fichier. Comportez-vous
+cette fois comme si les paramètres de génération étaient inconnus : observez
+les données, examinez l'estimation initiale, ajustez la distribution avec une
+ou plusieurs méthodes et diagnostiquez le résultat.
+
+Cette activité constitue une transition utile vers des données véritablement
+externes. Elle permet de vérifier que l'on maîtrise le parcours d'analyse tout
+en conservant, pour soi, la possibilité de revenir aux paramètres de génération
+afin de comprendre les résultats obtenus.
+
+::: {.callout-tip}
+## Ce qu'il faut retenir
+
+Avec des données chargées, la famille et les paramètres de population sont
+inconnus. L'estimation initiale par quantiles fournit un point de départ, mais
+l'analyse ne s'arrête pas à cette proposition automatique.
+
+Une utilisation rigoureuse de l'application combine l'exploration des données,
+la connaissance du domaine de la variable, l'estimation d'une distribution de
+Johnson et le diagnostic graphique de l'ajustement.
+
+Le dernier chapitre rassemblera ces éléments dans une vue d'ensemble du système
+de Johnson et de la démarche suivie dans l'application.
+:::

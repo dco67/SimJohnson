@@ -1,0 +1,72 @@
+# Préface {.unnumbered}
+
+**Application** : [shiny.dcstats.org/simJohnson](https://shiny.dcstats.org/simJohnson/){target="_blank"}
+
+La distribution normale occupe une place centrale en statistique, mais les
+distributions observées dans les données réelles ne sont pas toujours
+symétriques ni compatibles avec sa forme caractéristique. Certaines présentent
+une asymétrie importante, des queues plus ou moins prononcées ou encore des
+limites naturelles à leur domaine de variation.
+
+La **famille de distributions de Johnson** offre une manière particulièrement
+souple de représenter de telles situations. Plutôt que de définir une seule
+distribution, elle regroupe plusieurs familles obtenues par transformation
+d'une variable vers une distribution normale.
+
+Ce manuel accompagne une application interactive consacrée à l'exploration,
+à la simulation et à l'ajustement des distributions de Johnson.
+
+## Objectifs
+
+À la fin de ce manuel, vous devriez être en mesure de :
+
+- distinguer les principales familles de distributions de Johnson;
+- comprendre le rôle des paramètres de forme, de localisation et d'échelle;
+- observer leurs effets sur la forme d'une distribution;
+- distinguer une distribution théorique d'un échantillon qui en est issu;
+- comprendre l'effet de la variabilité d'échantillonnage;
+- ajuster une distribution de Johnson à des données;
+- interpréter graphiquement la qualité de cet ajustement.
+
+## Une démarche en trois temps
+
+L'application et le manuel suivent une même progression.
+
+### Explorer
+
+On commence par définir une distribution de Johnson et par modifier ses
+paramètres. La densité et le diagramme Q-Q permettent d'observer directement
+les conséquences de ces modifications.
+
+### Échantillonner
+
+On génère ensuite des observations à partir de la distribution choisie.
+Cette étape permet de distinguer les caractéristiques théoriques d'une
+population de celles qui sont effectivement observées dans un échantillon.
+
+### Ajuster
+
+Enfin, on inverse le problème : les données sont maintenant connues, mais la
+distribution qui les décrit doit être estimée. Différentes méthodes permettent
+alors d'identifier une famille de Johnson et d'en estimer les paramètres.
+
+::: {.callout-tip}
+## Comment utiliser ce manuel ?
+
+Il est préférable de garder l'application ouverte pendant la lecture.
+
+Lorsque le manuel présente l'effet d'un paramètre ou une propriété d'une
+famille de Johnson, reproduisez immédiatement l'exemple dans l'application.
+L'objectif n'est pas seulement de connaître les différentes familles, mais
+d'apprendre à reconnaître les conséquences de leurs paramètres sur la forme
+des distributions.
+:::
+
+## Organisation du manuel
+
+Le chapitre suivant présente le système de Johnson et ses quatre familles.
+
+Nous utiliserons ensuite l'application pour explorer leurs propriétés, avant
+d'étudier le passage de la distribution théorique à l'échantillon. Les derniers
+chapitres seront consacrés à l'ajustement d'une distribution de Johnson et à
+l'évaluation de la qualité de cet ajustement.

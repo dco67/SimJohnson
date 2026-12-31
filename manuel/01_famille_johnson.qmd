@@ -1,0 +1,388 @@
+---
+title: "La famille de distributions de Johnson"
+---
+
+## Pourquoi une famille de distributions ?
+
+La distribution normale occupe une place centrale en statistique. Elle constitue
+un modèle approprié pour de nombreuses variables continues et intervient
+directement dans un grand nombre de méthodes d'inférence.
+
+Toutes les distributions observées ne présentent cependant pas la forme
+symétrique caractéristique de la normale. Certaines sont fortement asymétriques,
+d'autres possèdent des queues plus ou moins importantes, tandis que certaines
+variables sont naturellement limitées à un intervalle de valeurs.
+
+Dans ces situations, une seule distribution ne suffit pas toujours à représenter
+adéquatement les différentes formes rencontrées.
+
+La famille de distributions de Johnson fournit une solution particulièrement
+souple à ce problème. Son principe consiste à représenter différentes formes de
+distributions continues au moyen d'une transformation qui les relie à la
+distribution normale standard.
+
+Cette approche présente un intérêt important : plutôt que d'introduire une
+collection de distributions sans lien entre elles, le système de Johnson les
+regroupe dans un cadre commun.
+
+Selon la transformation utilisée, on obtient plusieurs familles capables de
+représenter :
+
+- une distribution normale;
+- une distribution de type lognormal;
+- des distributions non bornées et asymétriques;
+- des distributions limitées à un intervalle.
+
+La famille de Johnson permet ainsi de faire varier simultanément la forme,
+l'asymétrie, la localisation et la dispersion d'une distribution.
+
+::: {.callout-note}
+## Idée centrale
+
+La distribution de Johnson n'est pas une distribution unique.
+
+Il s'agit d'un **système de distributions** reliées à la distribution normale
+par transformation. Le choix de la famille et de ses paramètres détermine
+ensuite la forme particulière obtenue.
+:::
+
+## Le principe de transformation
+
+Le système de Johnson repose sur l'idée qu'une variable continue $X$, dont la
+distribution peut être non normale, peut être transformée en une variable
+normale standardisée $Z$.
+
+On écrit généralement :
+
+$$
+Z = \gamma + \delta \log f(U),
+\qquad
+U = \frac{X-\xi}{\lambda}
+$$
+
+où
+
+$$
+Z \sim N(0,1).
+$$
+
+Cette écriture comporte deux étapes.
+
+La première consiste à standardiser la position de $X$ à l'aide de
+
+$$
+U = \frac{X-\xi}{\lambda}.
+$$
+
+Les paramètres $\xi$ et $\lambda$ jouent ici des rôles familiers :
+
+- $\xi$ détermine principalement la **localisation** de la distribution;
+- $\lambda$, avec $\lambda>0$, détermine son **échelle**.
+
+La seconde étape applique à $U$ une transformation dont la forme dépend de la
+fonction $f(U)$. Les paramètres $\gamma$ et $\delta$ interviennent alors dans
+la transformation :
+
+$$
+Z = \gamma + \delta \log f(U).
+$$
+
+Ils contrôlent principalement la forme de la distribution obtenue.
+
+Le choix de $f(U)$ est fondamental, car il détermine à quelle famille du
+système de Johnson appartient la variable $X$.
+
+Autrement dit, le système suit la logique générale suivante :
+
+$$
+X
+\longrightarrow
+U=\frac{X-\xi}{\lambda}
+\longrightarrow
+f(U)
+\longrightarrow
+Z\sim N(0,1).
+$$
+
+On peut aussi lire cette relation dans le sens inverse. En partant d'une
+variable normale standard, la transformation inverse permet de construire une
+variable $X$ présentant une grande variété de formes.
+
+C'est précisément ce que fait l'application lorsque l'on choisit une famille
+de Johnson et que l'on modifie ses paramètres.
+
+::: {.callout-tip}
+## À observer dans l'application
+
+Dans l'onglet **Explorer**, commencez avec les valeurs par défaut, puis modifiez
+un seul paramètre à la fois.
+
+Observez séparément :
+
+- le déplacement de la distribution lorsque $\xi$ change;
+- la modification de son échelle lorsque $\lambda$ change;
+- les changements de forme associés à $\gamma$ et $\delta$.
+
+Cette manipulation permet de distinguer les paramètres de localisation et
+d'échelle des paramètres de forme.
+:::
+
+## Les quatre familles
+
+Le système de Johnson comprend quatre familles principales : **SN**, **SL**,
+**SU** et **SB**. Elles reposent toutes sur la transformation vers une variable
+normale standard, mais elles diffèrent par la transformation appliquée et par
+le domaine des valeurs que peut prendre $X$.
+
+Le domaine constitue un premier critère simple pour les distinguer.
+
+| Famille | Désignation | Domaine de $X$ | Caractéristique |
+|---|---|---|---|
+| **SN** | Normale | $-\infty < X < \infty$ | Cas normal |
+| **SL** | Lognormale | $X > \xi$ | Bornée inférieurement |
+| **SU** | Non bornée | $-\infty < X < \infty$ | Grande variété de formes non normales |
+| **SB** | Bornée | $\xi < X < \xi+\lambda$ | Bornée aux deux extrémités |
+
+### La famille SN : le cas normal
+
+La famille **SN** correspond au cas normal. Sa transformation est linéaire :
+
+$$
+Z = \gamma + \delta U,
+\qquad
+U = \frac{X-\xi}{\lambda}.
+$$
+
+Puisque $Z$ est normale et que la transformation est linéaire, $X$ est
+également normalement distribuée.
+
+SN constitue donc un point de référence dans le système de Johnson. Les autres
+familles permettent de représenter des formes qui s'écartent de ce cas.
+
+::: {.callout-tip}
+## À essayer dans l'application
+
+Choisissez **SN**, puis modifiez $\xi$ et $\lambda$ en laissant les autres
+paramètres constants.
+
+La distribution se déplace ou change d'échelle, mais elle conserve sa forme
+normale. Le diagramme Q-Q demeure par conséquent proche d'une droite.
+:::
+
+### La famille SL : une distribution bornée inférieurement
+
+La famille **SL** utilise une transformation logarithmique :
+
+$$
+Z = \gamma + \delta \log(U),
+\qquad
+U = \frac{X-\xi}{\lambda},
+\qquad
+U>0.
+$$
+
+La condition $U>0$ implique :
+
+$$
+X>\xi.
+$$
+
+La variable possède donc une **borne inférieure**. Elle ne peut pas prendre de
+valeur inférieure à $\xi$, mais elle peut s'étendre indéfiniment vers les
+valeurs élevées.
+
+Cette famille est adaptée à des variables dont le domaine possède une limite
+inférieure et dont la distribution peut être asymétrique.
+
+Dans ce cas, le paramètre $\xi$ possède une interprétation particulièrement
+concrète : il détermine la position de la borne inférieure.
+
+### La famille SU : une distribution non bornée
+
+La famille **SU** est définie à partir de la transformation :
+
+$$
+Z =
+\gamma +
+\delta
+\log\left(
+U+\sqrt{1+U^2}
+\right).
+$$
+
+Une écriture équivalente utilise la fonction sinus hyperbolique inverse :
+
+$$
+Z = \gamma + \delta\,\operatorname{asinh}(U).
+$$
+
+Son domaine est non borné :
+
+$$
+-\infty < X < \infty.
+$$
+
+La famille SU est toutefois beaucoup plus souple que la normale. Selon les
+valeurs des paramètres, elle permet de représenter des distributions
+symétriques ou asymétriques et des formes qui s'écartent fortement de la
+normalité.
+
+Elle est particulièrement utile lorsque la variable ne possède pas de bornes
+naturelles, mais que la distribution normale ne décrit pas adéquatement sa
+forme.
+
+::: {.callout-note}
+## SN et SU sont toutes deux non bornées
+
+La différence entre SN et SU ne tient pas au domaine : dans les deux cas,
+$X$ peut théoriquement prendre toute valeur réelle.
+
+La différence tient à la **forme**. SN demeure normale, tandis que SU permet
+une gamme beaucoup plus étendue de formes.
+:::
+
+### La famille SB : une distribution bornée aux deux extrémités
+
+La famille **SB** est utilisée lorsque la variable est limitée à un intervalle.
+Sa transformation s'écrit :
+
+$$
+Z =
+\gamma +
+\delta
+\log\left(
+\frac{U}{1-U}
+\right),
+\qquad
+0<U<1.
+$$
+
+Comme
+
+$$
+U=\frac{X-\xi}{\lambda},
+$$
+
+la condition $0<U<1$ implique :
+
+$$
+\xi < X < \xi+\lambda.
+$$
+
+La distribution possède donc une borne inférieure et une borne supérieure.
+
+Dans cette famille :
+
+- la borne inférieure est $\xi$;
+- la borne supérieure est $\xi+\lambda$.
+
+La famille SB convient ainsi aux variables dont les valeurs sont
+intrinsèquement limitées à un intervalle.
+
+::: {.callout-tip}
+## Comparer les domaines
+
+Dans l'application, choisissez successivement **SL**, **SU** et **SB** en
+conservant d'abord les autres paramètres constants.
+
+Observez particulièrement l'axe horizontal de la densité :
+
+- SL possède une borne inférieure;
+- SU est non bornée;
+- SB possède deux bornes.
+
+Cette comparaison permet de voir que le choix d'une famille concerne autant le
+**domaine possible de la variable** que la forme de sa distribution.
+:::
+
+## Les quatre paramètres
+
+Les quatre familles utilisent les paramètres $\gamma$, $\delta$, $\xi$ et
+$\lambda$. Leur effet précis dépend de la famille, mais on peut les regrouper
+en deux catégories : les paramètres de forme et les paramètres de localisation
+et d'échelle.
+
+### Les paramètres de forme
+
+Les paramètres $\gamma$ et $\delta$ interviennent principalement dans la forme
+de la distribution.
+
+Le paramètre $\gamma$ contribue notamment à déterminer l'asymétrie. Une
+modification de sa valeur peut changer la répartition de la masse de
+probabilité et l'importance relative des deux queues.
+
+Le paramètre $\delta$ est strictement positif :
+
+$$
+\delta>0.
+$$
+
+Il agit lui aussi sur la forme et sur la manière dont la transformation Johnson
+relie $X$ à la variable normale $Z$.
+
+Il faut cependant éviter d'interpréter $\gamma$ ou $\delta$ comme s'ils
+constituaient directement des coefficients d'asymétrie ou de kurtose. Leur
+effet dépend de la famille retenue et de la combinaison des paramètres.
+
+### Les paramètres de localisation et d'échelle
+
+Le paramètre $\xi$ détermine principalement la **localisation** de la
+distribution. Lorsque sa valeur augmente, la distribution se déplace
+généralement vers la droite.
+
+Le paramètre $\lambda$ est strictement positif :
+
+$$
+\lambda>0.
+$$
+
+Il détermine principalement l'**échelle**. Une augmentation de $\lambda$ tend
+à étendre la distribution sur l'axe des valeurs de $X$.
+
+Pour les familles bornées, ces paramètres ont également une interprétation
+directe en termes de domaine. Dans SL, $\xi$ détermine la borne inférieure.
+Dans SB, les deux bornes sont $\xi$ et $\xi+\lambda$.
+
+::: {.callout-tip}
+## Une stratégie d'exploration
+
+Pour comprendre le rôle des paramètres, évitez de les modifier tous à la fois.
+
+Choisissez une famille, conservez trois paramètres constants et faites varier
+le quatrième. Revenez ensuite aux valeurs initiales avant de passer au
+paramètre suivant.
+
+Cette stratégie permet d'associer plus facilement une modification de la
+courbe au paramètre qui l'a produite.
+:::
+
+## Choisir une famille
+
+Le choix d'une famille de Johnson dépend d'abord du **domaine possible de la
+variable**.
+
+Une variable pouvant théoriquement prendre n'importe quelle valeur réelle
+oriente vers une famille non bornée, SN ou SU. Une variable possédant une
+borne inférieure peut être représentée par SL, tandis qu'une variable limitée
+aux deux extrémités peut être représentée par SB.
+
+La forme intervient ensuite. Une variable non bornée et approximativement
+normale peut être décrite par SN, alors qu'une distribution non bornée dont la
+forme s'écarte nettement de la normale peut nécessiter SU.
+
+Dans une analyse réelle, le choix n'est toutefois pas nécessairement effectué
+à l'œil. Les méthodes d'ajustement présentées plus loin permettent d'estimer
+la famille et ses paramètres à partir des données.
+
+::: {.callout-important}
+## Deux questions à distinguer
+
+Pour comprendre le choix d'une famille de Johnson, posez successivement deux
+questions :
+
+1. **Quelles valeurs la variable peut-elle théoriquement prendre ?**
+2. **Quelle est la forme de sa distribution ?**
+
+Le domaine permet d'abord de distinguer les familles bornées et non bornées.
+La forme permet ensuite de préciser le modèle approprié.
+:::

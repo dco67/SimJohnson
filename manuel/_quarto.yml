@@ -1,0 +1,60 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  sidebar:
+    header: "[🖥️ Ouvrir l’application](https://shiny.dcstats.org/simJohnson/){.lien-app target=\"_blank\" style=\"display: inline-block; font-size: 1.05rem; font-weight: 600; line-height: 1.4; padding: .45rem .8rem; border-radius: .4rem; background: #0a58ca; color: #fff; text-decoration: none;\"}"
+  title: "La distribution de Johnson"
+  subtitle: "Manuel d’accompagnement de l’application interactive"
+  author: "Daniel Coulombe"
+  cover-image: cover.png
+  downloads: [pdf, epub]
+
+  chapters:
+    - index.qmd
+    - 01_famille_johnson.qmd
+    - 02_explorer.qmd
+    - 03_echantillon.qmd
+    - 04_ajustement.qmd
+    - 05_diagnostic.qmd
+    - 06_donnees.qmd
+    - 07_synthese.qmd
+
+  page-footer:
+    left: "La distribution de Johnson"
+    right: "Daniel Coulombe"
+
+bibliography: references.bib
+
+format:
+  html:
+    theme:
+      - cosmo
+#      - styles/custom.scss
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    smooth-scroll: true
+
+  pdf:
+    documentclass: scrbook
+    toc: true
+    number-sections: true
+    include-before-body: cover.tex
+    include-in-header:
+      text: |
+        \usepackage{eso-pic}
+    keep-tex: true
+    
+    geometry:
+      - top=25mm
+      - bottom=25mm
+      - left=25mm
+      - right=25mm
+    
+  epub:
+    number-sections: true
+    cover-image: cover.png
+
+lang: fr

@@ -1,0 +1,300 @@
+---
+title: "Évaluer la qualité de l'ajustement"
+---
+
+L'ajustement d'une distribution de Johnson fournit une famille et un ensemble
+de paramètres estimés. Ce résultat est nécessaire, mais il ne suffit pas à
+établir que la distribution obtenue représente correctement les données. Une
+méthode d'estimation recherche toujours la meilleure solution selon son propre
+critère; elle ne garantit pas que cette solution reproduise également bien
+toutes les caractéristiques de l'échantillon.
+
+L'évaluation doit donc revenir aux données. Dans l'application, deux graphiques
+jouent ce rôle : l'histogramme sur lequel est superposée la densité de Johnson
+ajustée et le Q-Q plot comparant les quantiles observés aux quantiles attendus
+sous cette distribution. Ces deux représentations fournissent des informations
+complémentaires et doivent être examinées ensemble.
+
+## Pourquoi vérifier l'ajustement ?
+
+Une distribution ajustée est un modèle des données. Comme tout modèle, elle
+simplifie une réalité observée et il faut déterminer si cette simplification est
+acceptable pour l'usage envisagé.
+
+Deux distributions peuvent être assez semblables dans leur région centrale
+tout en différant fortement dans leurs queues. Inversement, une courbe peut
+sembler suivre raisonnablement un histogramme alors que des écarts systématiques
+apparaissent lorsqu'on compare les quantiles. Une évaluation visuelle fondée
+sur plusieurs représentations réduit le risque de conclure trop rapidement à
+partir d'un seul aspect de l'ajustement.
+
+L'objectif n'est pas d'exiger une correspondance parfaite. Un échantillon
+contient de la variabilité et ne reproduit jamais exactement sa population.
+On cherche plutôt à savoir si les écarts observés ressemblent à des fluctuations
+ordinaires ou s'ils révèlent une structure que la distribution ajustée ne
+parvient pas à représenter.
+
+::: {.callout-note}
+## Ajuster n'est pas valider
+
+L'estimation répond à la question :
+
+**Quelle distribution de Johnson est la plus compatible avec les données selon
+la méthode choisie ?**
+
+Le diagnostic pose une autre question :
+
+**Cette distribution décrit-elle suffisamment bien les données observées ?**
+
+Ces deux étapes sont complémentaires.
+:::
+
+## Histogramme et densité ajustée
+
+Le premier graphique de diagnostic superpose la densité de Johnson estimée à
+l'histogramme des observations. Il permet de comparer directement la forme
+empirique de l'échantillon à celle du modèle ajusté.
+
+Une bonne concordance générale signifie que la courbe suit raisonnablement les
+régions où les observations sont concentrées, reproduit la position du sommet
+et rend compte de l'asymétrie visible. Il ne faut toutefois pas chercher une
+correspondance exacte entre chaque barre de l'histogramme et la courbe
+théorique. La hauteur des barres dépend de l'échantillon et du découpage en
+classes, tandis que la densité ajustée représente une distribution continue.
+
+L'histogramme est donc particulièrement utile pour juger la **forme globale**.
+Il permet de voir si le modèle place sa masse de probabilité dans les bonnes
+régions et s'il reproduit les caractéristiques les plus évidentes de la
+distribution observée.
+
+### Ce qu'il faut rechercher
+
+Lors de la lecture du graphique, il est utile d'examiner successivement la
+région centrale, les deux côtés de la distribution et les extrémités. Une
+courbe qui traverse convenablement le centre mais qui s'écarte constamment de
+l'histogramme d'un même côté peut signaler une asymétrie mal reproduite. Une
+courbe trop étroite ou trop large peut indiquer que la dispersion n'est pas
+bien représentée.
+
+Les irrégularités locales doivent cependant être interprétées avec prudence,
+surtout lorsque $n$ est petit. Une barre isolée particulièrement haute ou basse
+peut simplement résulter de la variabilité d'échantillonnage.
+
+::: {.callout-tip}
+## Commencer par une vue d'ensemble
+
+Avant d'examiner des détails, demandez-vous simplement si la courbe ajustée
+reproduit la structure générale de l'histogramme.
+
+Ce premier jugement ne constitue pas une conclusion. Il sert à repérer les
+régions qu'il faudra ensuite examiner plus attentivement dans le Q-Q plot.
+:::
+
+## Le Q-Q plot de Johnson
+
+Le second graphique compare les quantiles observés aux quantiles théoriques de
+la distribution de Johnson ajustée. Contrairement aux Q-Q plots rencontrés dans
+l'onglet **Explorer**, la référence n'est plus ici la distribution normale :
+elle est la distribution de Johnson qui vient d'être estimée.
+
+Si l'ajustement est adéquat, les quantiles observés et théoriques devraient être
+semblables. Les points du Q-Q plot se situent alors près de la droite de
+référence.
+
+Cette représentation est particulièrement utile parce qu'elle compare les
+distributions sur toute leur étendue. Elle peut mettre en évidence des écarts
+dans des régions qui contiennent relativement peu d'observations et qui sont
+donc moins faciles à juger dans un histogramme.
+
+### Des points proches de la droite
+
+Une dispersion modérée autour de la droite est normale. Même si les données
+proviennent exactement de la distribution ajustée, les quantiles empiriques
+fluctuent d'un échantillon à l'autre. La question importante n'est donc pas de
+savoir si chaque point touche la droite, mais de déterminer si les écarts
+présentent une organisation systématique.
+
+Lorsque les points oscillent de façon relativement irrégulière autour de la
+référence sans tendance claire, le graphique est généralement compatible avec
+un ajustement raisonnable. Plus l'échantillon est petit, plus une certaine
+irrégularité doit être attendue.
+
+### Une courbure systématique
+
+Une courbure persistante est plus informative que quelques points éloignés. Si
+les points se trouvent successivement d'un côté puis de l'autre de la droite
+selon leur position dans la distribution, le modèle ne reproduit probablement
+pas exactement la forme observée.
+
+La nature précise de cette courbure dépend de la différence entre les
+distributions. Il est généralement préférable, dans cette application, de ne
+pas chercher à mémoriser un catalogue de formes de Q-Q plots. La démarche la
+plus robuste consiste à identifier la région où les points s'écartent, puis à
+revenir à l'histogramme pour comprendre ce que cet écart représente dans les
+données.
+
+## Examiner les extrémités de la distribution
+
+Les queues méritent une attention particulière. Elles contiennent moins
+d'observations que la région centrale, mais elles peuvent être importantes dans
+de nombreuses applications, notamment lorsqu'on s'intéresse à des valeurs
+extrêmes, à des seuils ou à des probabilités rares.
+
+Un modèle peut très bien reproduire la majorité des observations tout en
+sous-estimant ou en surestimant la probabilité d'obtenir des valeurs très
+faibles ou très élevées. Le Q-Q plot rend ces différences plus visibles parce
+que les observations extrêmes apparaissent aux deux extrémités du graphique.
+
+Il faut toutefois conserver la distinction entre **écart systématique** et
+**variabilité d'échantillonnage**. Les quantiles extrêmes sont eux-mêmes moins
+stables que les quantiles centraux, surtout avec un petit échantillon. Un ou
+deux points éloignés ne suffisent donc pas nécessairement à rejeter
+l'ajustement.
+
+::: {.callout-important}
+## Les queues demandent du contexte
+
+Un écart dans une queue n'a pas toujours la même importance.
+
+Si l'objectif consiste principalement à décrire la région centrale de la
+distribution, un léger écart aux extrémités peut être acceptable. Si l'analyse
+porte précisément sur des événements rares ou des valeurs extrêmes, le même
+écart peut devenir substantiel.
+
+La qualité d'un ajustement doit toujours être appréciée en fonction de l'usage
+du modèle.
+:::
+
+## Croiser les informations
+
+L'histogramme et le Q-Q plot ne sont pas deux tests concurrents. Ils montrent
+le même ajustement sous des angles différents. Le premier rend la forme globale
+facile à visualiser; le second permet une comparaison plus systématique des
+quantiles sur l'ensemble de la distribution.
+
+Une démarche efficace consiste à commencer par l'histogramme, à repérer les
+zones où la courbe semble moins bien suivre les données, puis à vérifier si le
+Q-Q plot montre des écarts correspondants. Lorsque les deux graphiques
+indiquent le même problème, l'interprétation est plus solide que lorsqu'elle
+repose sur une seule représentation.
+
+On peut résumer la lecture de la manière suivante :
+
+| Observation | Interprétation générale |
+|---|---|
+| Courbe proche de l'histogramme et Q-Q plot proche de la droite | Ajustement globalement satisfaisant |
+| Bon centre, écarts aux extrémités du Q-Q plot | Queues moins bien reproduites |
+| Écart systématique dans l'histogramme et courbure du Q-Q plot | Différence de forme probablement réelle |
+| Quelques écarts isolés seulement | Possiblement de la variabilité d'échantillonnage |
+
+Ce tableau fournit des repères et non des règles de décision automatiques. La
+taille de l'échantillon, la nature des écarts et l'objectif de l'analyse doivent
+toujours être pris en considération.
+
+## Comparer plusieurs méthodes d'ajustement
+
+L'application permet d'ajuster les mêmes données par les moments, les quantiles
+ou le maximum de vraisemblance. Il est donc possible que deux méthodes donnent
+des paramètres différents tout en produisant des ajustements visuellement très
+semblables. À l'inverse, une différence relativement modeste entre paramètres
+peut parfois se manifester davantage dans une queue.
+
+Comparer les méthodes ne consiste pas simplement à regarder laquelle produit
+les paramètres les plus proches de ceux que l'on attendait. Avec des données
+réelles, ces paramètres véritables sont inconnus. La comparaison doit porter
+aussi sur la capacité de chaque distribution estimée à représenter les
+observations.
+
+Dans une activité pédagogique, il est utile d'ajuster successivement le même
+échantillon avec les trois méthodes sans le régénérer entre les essais. On
+isole ainsi l'effet de la méthode : les données demeurent identiques et seuls
+les critères d'estimation changent.
+
+::: {.callout-tip}
+## Une comparaison contrôlée
+
+Générez un seul échantillon et conservez-le. Ajustez-le par **Moments**, examinez
+les paramètres et les deux graphiques, puis recommencez avec **Quantiles** et
+**Maximum de vraisemblance**.
+
+Demandez-vous moins « quelle méthode gagne ? » que « où les méthodes
+diffèrent-elles, et ces différences ont-elles un effet visible sur
+l'ajustement ? »
+:::
+
+## À propos des tests formels d'ajustement
+
+Il existe des tests statistiques permettant de comparer une distribution
+empirique à une distribution théorique. Le test de Kolmogorov-Smirnov en est un
+exemple bien connu. Il peut être tentant de remplacer l'examen graphique par
+une règle du type « $p>0{,}05$ signifie que l'ajustement est bon ».
+
+Cette interprétation serait déjà trop simpliste dans un contexte ordinaire,
+mais une difficulté supplémentaire apparaît lorsque les paramètres de la
+distribution sont estimés à partir des mêmes données que celles utilisées pour
+le test. La distribution de référence n'est alors plus entièrement spécifiée
+indépendamment de l'échantillon, et la distribution usuelle de la statistique
+de test ne s'applique pas nécessairement telle quelle.
+
+Pour cette raison, l'application ne présente pas une p-value standard de
+Kolmogorov-Smirnov comme critère automatique de validation. Le choix est
+délibéré : il vaut mieux apprendre à examiner la concordance entre le modèle et
+les données que donner une apparence de certitude à une procédure dont les
+conditions ne correspondent pas exactement à la situation.
+
+Cette prudence ne signifie pas qu'aucune procédure formelle ne puisse être
+utilisée pour évaluer une distribution ajustée. Des méthodes adaptées, par
+exemple fondées sur la simulation ou le bootstrap, peuvent tenir compte de
+l'estimation des paramètres. Elles dépassent toutefois l'objectif de cette
+application, qui vise d'abord à comprendre le système de Johnson et la logique
+de l'ajustement.
+
+::: {.callout-note}
+## Un graphique n'est pas une solution de rechange « moins statistique »
+
+L'examen graphique ne consiste pas à remplacer une bonne procédure formelle par
+une impression subjective. Il permet d'identifier **où** et **comment** le
+modèle diffère des observations, information qu'une p-value unique ne fournit
+pas.
+
+Dans ce manuel, le diagnostic graphique est donc traité comme une composante
+essentielle de l'analyse.
+:::
+
+## Activité : diagnostiquer un ajustement
+
+Choisissez une famille non normale, générez un échantillon de taille modérée,
+puis ajustez une distribution de Johnson. Avant de regarder les paramètres,
+examinez d'abord l'histogramme et le Q-Q plot et formulez un jugement sur la
+qualité de l'ajustement.
+
+Repérez ensuite la région centrale et les deux queues. Notez les endroits où
+les écarts semblent les plus importants et demandez-vous s'ils apparaissent
+dans les deux graphiques. Répétez l'ajustement avec une autre méthode sans
+régénérer l'échantillon et observez si votre diagnostic change.
+
+Enfin, augmentez fortement $n$, générez un nouvel échantillon avec les mêmes
+paramètres de population et recommencez l'analyse. Cette dernière étape permet
+de voir comment la quantité d'information disponible influence à la fois la
+stabilité de l'estimation et la netteté du diagnostic.
+
+## Ce qu'il faut retenir
+
+::: {.callout-tip}
+## Synthèse
+
+Une famille et des paramètres estimés ne suffisent pas à démontrer qu'une
+distribution de Johnson représente adéquatement les données. L'ajustement doit
+être confronté aux observations.
+
+L'histogramme permet d'examiner la forme globale, tandis que le Q-Q plot met
+plus directement en évidence les écarts entre quantiles observés et théoriques.
+Les queues demandent une attention particulière, mais les écarts qui y
+apparaissent doivent être interprétés en tenant compte de la taille de
+l'échantillon.
+
+Le diagnostic le plus utile repose donc sur la convergence de plusieurs
+informations plutôt que sur un indicateur unique. Cette démarche sera appliquée
+au chapitre suivant à une situation plus réaliste : l'analyse de données
+chargées à partir d'un fichier.
+:::
